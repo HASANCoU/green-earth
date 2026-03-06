@@ -81,8 +81,86 @@
       </section>
     </header>
 
-    <main class="bg-[#DCFCE7]">
-      <h2>Main Section Will Append Here</h2>
+    <main class="bg-[#DCFCE770] py-25">
+      <h2 class="font-semibold text-3xl text-center">Choose Your Trees</h2>
+      <section class="w-11/12 mx-auto grid grid-cols-12 pt-10 space-x-8">
+        <div class="col-span-3">
+          <div class="sticky top-8 space-y-3">
+            <h2 class="font-semibold text-xl text-center sticky">Categories</h2>
+            <button id="all-tree-btn" class="btn bg-primary text-white w-full">
+              All Trees
+            </button>
+            <div
+              id="category-container"
+              class="grid grid-cols-1 space-y-2.5"
+            ></div>
+          </div>
+        </div>
+
+        <!-- Card Container -->
+        <div
+          id="all-tree-container"
+          class="p-8 w-full col-span-7 grid grid-cols-3 space-x-3 space-y-3"
+        >
+          <!-- Spinner -->
+
+          <div
+            id="loading-spinner"
+            class="col-span-3 flex justify-center items-center hidden space-x-2"
+          >
+            <span class="loading loading-spinner loading-xl"></span>
+            <h2 class="font-bold text-center">Loading Trees</h2>
+          </div>
+        </div>
+
+        <!-- Cart -->
+        <div class="col-span-2">
+          <div class="space-y-2">
+            <h2 class="font-semibold text-xl text-center">Your Cart</h2>
+            <div id="cart-container" class="bg-white rounded-xl p-2.5 space-y-2">
+
+             <div id="empty-message" class="text-center">
+              <i class="fa-solid fa-cart-shopping"></i>
+              <p>Empty Cart</p>
+              <p>Add Tree To Get Started</p>
+             </div>
+
+              
+            </div>
+            <div id="amount" class="flex justify-between font-bold p-2">
+                <h2>Total: </h2>
+                <h2><i class="fa-solid fa-bangladeshi-taka-sign"></i><span id="total-price">0</span></h2>
+              </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Open the modal using ID.showModal() method -->
+      <dialog id="detailsModal" class="modal">
+        <div class="modal-box bg-green-100">
+          <h3 id="tree-name" class="text-2xl font-bold"></h3>
+          <img
+            id="tree-image"
+            class="rounded-2xl h-96 mx-auto object-fill"
+            src=""
+          />
+          <h3 class="font-semibold text-xl">
+            Category:
+            <div id="tree-category" class="badge bg-primary text-white"></div>
+          </h3>
+          <p id="tree-description" class="py-4">${tree.description}</p>
+          <h2 id="tree-price" class="font-bold text-2xl text-green-500">
+            <i class="fa-solid fa-bangladeshi-taka-sign"></i>${tree.price}
+          </h2>
+
+          <div class="modal-action">
+            <form method="dialog">
+              <!-- if there is a button in form, it will close the modal -->
+              <button class="btn">Close</button>
+            </form>
+          </div>
+        </div>
+      </dialog>
     </main>
 
     <section id="campaign" class="bg-[#DCFCE7] p-25 space-y-10">
@@ -163,5 +241,7 @@
         <p>© 2025 Green Earth. All Rights Reserved.</p>
       </aside>
     </footer>
+
+    <script src="./script.js"></script>
   </body>
 </html>
